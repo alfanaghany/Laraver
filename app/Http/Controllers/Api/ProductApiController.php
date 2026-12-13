@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\Validator;
 
 class ProductApiController extends Controller
 {
+    /**
+     * GET /api/products
+     * Mengambil seluruh data produk beserta relasi kategori menggunakan ProductResource.
+     */
     public function index(): JsonResponse
     {
         $products = Product::with('category')->orderBy('id_product', 'desc')->get();
@@ -23,6 +27,10 @@ class ProductApiController extends Controller
         ], 200);
     }
 
+    /**
+     * POST /api/products
+     * Memvalidasi input JSON dan menyimpan data produk baru ke database.
+     */
     public function store(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
@@ -51,6 +59,10 @@ class ProductApiController extends Controller
         ], 201);
     }
 
+    /**
+     * GET /api/products/{id}
+     * Mengambil detail 1 produk berdasarkan primary key (id_product).
+     */
     public function show($id): JsonResponse
     {
         $product = Product::with('category')->find($id);
@@ -70,6 +82,10 @@ class ProductApiController extends Controller
         ], 200);
     }
 
+    /**
+     * PUT / PATCH /api/products/{id}
+     * Memperbarui data produk berdasarkan primary key (id_product).
+     */
     public function update(Request $request, $id): JsonResponse
     {
         $product = Product::find($id);
@@ -108,6 +124,10 @@ class ProductApiController extends Controller
         ], 200);
     }
 
+    /**
+     * DELETE /api/products/{id}
+     * Menghapus data produk berdasarkan primary key (id_product).
+     */
     public function destroy($id): JsonResponse
     {
         $product = Product::find($id);
