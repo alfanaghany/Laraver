@@ -7,9 +7,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class ProductResource extends JsonResource
 {
-    /**
-     * Transformasi model Product menjadi struktur JSON yang rapi dan terstandarisasi.
-     */
     public function toArray(Request $request): array
     {
         return [

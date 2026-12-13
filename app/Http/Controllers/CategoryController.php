@@ -1,130 +1,66 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use App\Models\CategoryProduct;
-use App\Models\Product;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
+use App\Models\CategoryProduct; 
 
-class CategoryApiController extends Controller
+class CategoryController extends Controller
 {
-    public function index(): JsonResponse
-    {
-        $categories = CategoryProduct::orderBy('id_category', 'asc')->get();
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+{
+    $kategori = CategoryProduct::paginate(5);
+    return view('pages.category.show', ['kategori' => $kategori]);
+}
 
-        return response()->json([
-            'success'    => true,
-            'message'    => 'Daftar kategori produk berhasil diambil',
-            'total_data' => $categories->count(),
-            'data'       => $categories,
-        ], 200);
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
     }
 
-    public function store(Request $request): JsonResponse
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'category_name' => 'required|min:3|max:50',
-            'description'   => 'required|string',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Validasi kategori produk gagal',
-                'errors'  => $validator->errors(),
-            ], 422);
-        }
-
-        $category = CategoryProduct::create($validator->validated());
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Kategori produk berhasil ditambahkan',
-            'data'    => $category,
-        ], 201);
+        //
     }
 
-    public function show($id): JsonResponse
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
     {
-        $category = CategoryProduct::find($id);
-
-        if (!$category) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Data kategori dengan ID ' . $id . ' tidak ditemukan',
-                'data'    => null,
-            ], 404);
-        }
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Detail kategori produk berhasil diambil',
-            'data'    => $category,
-        ], 200);
+        //
     }
 
-    public function update(Request $request, $id): JsonResponse
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
     {
-        $category = CategoryProduct::find($id);
-
-        if (!$category) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Data kategori dengan ID ' . $id . ' tidak ditemukan',
-                'data'    => null,
-            ], 404);
-        }
-
-        $validator = Validator::make($request->all(), [
-            'category_name' => 'sometimes|required|min:3|max:50',
-            'description'   => 'sometimes|required|string',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Validasi perubahan kategori gagal',
-                'errors'  => $validator->errors(),
-            ], 422);
-        }
-
-        $category->update($validator->validated());
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Kategori produk berhasil diperbarui',
-            'data'    => $category,
-        ], 200);
+        //
     }
 
-    public function destroy($id): JsonResponse
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
     {
-        $category = CategoryProduct::find($id);
+        //
+    }
 
-        if (!$category) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Data kategori dengan ID ' . $id . ' tidak ditemukan',
-                'data'    => null,
-            ], 404);
-        }
-
-        if (Product::where('id_category', $id)->exists()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Kategori "' . $category->category_name . '" tidak dapat dihapus karena masih digunakan oleh produk',
-            ], 422);
-        }
-
-        $namaKategori = $category->category_name;
-        $category->delete();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Kategori "' . $namaKategori . '" berhasil dihapus',
-        ], 200);
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
     }
 }
